@@ -10,15 +10,15 @@ export interface MainProps extends CoreConfig {}
 const Main = (props: MainProps) => {
     gsap.registerPlugin(ScrollTrigger);
     useEffect(() => {
-        const items = gsap.utils.toArray('#item');
+        const items: gsap.DOMTarget[] = gsap.utils.toArray('#item');
 
         items.forEach((item, i) => {
             var tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: item,
-                    start: 'bottom-=110% bottom',
+                    start: 'bottom bottom',
                     end: 'top top',
-                    // markers: true,
+                    markers: true,
                     scrub: true,
                 },
             });
@@ -118,7 +118,7 @@ const Main = (props: MainProps) => {
                     </div>
                 </div>
             </div>
-            <div className="flex flex-col gap-8 w-full">
+            <div className="flex flex-col gap-8 w-full mb-80">
                 <div
                     id="item"
                     className="as-fade-in-item w-full h-full flex items-start gap-4 flex-col"
