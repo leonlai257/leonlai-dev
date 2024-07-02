@@ -1,28 +1,66 @@
 import { CoreConfig } from '@config/app';
-import { ProjectNavigation } from '@src/components';
-import { ExperienceLink } from '@src/components/ExperienceItem';
+import { Headline, ProjectNavigation, ExperienceLink } from '@src/components';
 import Image from 'next/image';
+import gsap from 'gsap';
+import { useEffect } from 'react';
+import ScrollTrigger from 'gsap/dist/ScrollTrigger';
 
 export interface MainProps extends CoreConfig {}
 
 const Main = (props: MainProps) => {
+    gsap.registerPlugin(ScrollTrigger);
+    useEffect(() => {
+        const items = gsap.utils.toArray('#item');
+
+        items.forEach((item, i) => {
+            var tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'bottom-=110% bottom',
+                    end: 'top top',
+                    // markers: true,
+                    scrub: true,
+                },
+            });
+            tl.to(item, {
+                y: 0,
+                opacity: 1,
+            });
+        });
+
+        // gsap.fromTo(
+        //     '#item',
+        //     {
+        //         opacity: 0,
+        //         y: 100,
+        //     },
+        //     {
+        //         opacity: 1,
+        //         y: 0,
+        //         duration: 1.0,
+        //         stagger: 0.3,
+        //         ease: 'power3.inOut',
+        //         scrollTrigger: {
+        //             trigger: '#container',
+        //             start: 'top top',
+        //             end: 'top+=20% top',
+        //             scrub: true,
+        //             markers: true,
+        //         },
+        //     }
+        // );
+    }, []);
+
     const { contact = [], projects = [], experiences = [] } = props;
 
     return (
-        <div className="flex flex-col w-full h-full z-50 gap-8">
-            <div className="flex flex-col w-full items-center my-20">
-                <div className="relative flex z-10 text-welcome w-fit h-fit">
-                    <div className="">Leon Lai</div>
-                    <div className="absolute whitespace-nowrap left-[1.2%] top-[2.4%] text-secondary z-[-1] cursor-none">
-                        Leon Lai
-                    </div>
-                </div>
-                <div className="bg-primary text-background text-display px-4 py-2">
-                    Full Stack Developer
-                </div>
-            </div>
+        <div id="container" className="flex flex-col w-full h-full z-50 gap-4">
+            <Headline id="item" />
 
-            <div className="p-20 w-full h-full flex flex-col lg:flex-row gap-16 items-center justify-center">
+            <div
+                id="item"
+                className="as-fade-in-item p-20 w-full h-full flex flex-col lg:flex-row gap-16 items-center justify-center"
+            >
                 <div className="max-w-[50vw]  relative z-10">
                     <Image
                         src="/photo.jpeg"
@@ -80,8 +118,11 @@ const Main = (props: MainProps) => {
                     </div>
                 </div>
             </div>
-            <div className="flex flex-col gap-4 w-full">
-                <div className="w-full h-full flex items-start gap-4 flex-col">
+            <div className="flex flex-col gap-8 w-full">
+                <div
+                    id="item"
+                    className="as-fade-in-item w-full h-full flex items-start gap-4 flex-col"
+                >
                     <div className="flex flex-col justify-center w-2/3">
                         <div className="relative z-10 text-headline flex gap-4 items-center uppercase ml-1">
                             <div className="text-accent">Past Experience</div>
@@ -104,27 +145,32 @@ const Main = (props: MainProps) => {
                         })}
                     </div>
                 </div>
-                <div className="flex flex-col justify-center w-2/3">
-                    <div className="relative z-10 text-headline flex gap-4 items-center uppercase ml-1">
-                        <div className="text-accent">Projects</div>
-                        <div className="as-shadow">Projects</div>
-                    </div>
-                    <div className="flex flex-col bg-secondary p-4 gap-y-1">
-                        <div className="text-shadow-sm shadow-black-textShadow">
-                            I have worked on a great variety of projects in my
-                            career, ranging from web applications for
-                            industry-leading company to Mixed Reality game for
-                            the Hololens:
+                <div
+                    id="item"
+                    className="as-fade-in-item flex flex-col gap-4 w-full justify-start"
+                >
+                    <div className="flex flex-col justify-center w-2/3">
+                        <div className="relative z-10 text-headline flex gap-4 items-center uppercase ml-1">
+                            <div className="text-accent">Projects</div>
+                            <div className="as-shadow">Projects</div>
                         </div>
-                        <div className="flex flex-col gap-y-2 w-full items-end px-1">
-                            <div className="relative z-10 text-label uppercase bg-primary text-secondary px-2 py-0 w-fit h-fit whitespace-nowrap">
-                                Hover & Click to learn more!
+                        <div className="flex flex-col bg-secondary p-4 gap-y-1">
+                            <div className="text-shadow-sm shadow-black-textShadow">
+                                I have worked on a great variety of projects in
+                                my career, ranging from web applications for
+                                industry-leading company to Mixed Reality game
+                                for the Hololens:
+                            </div>
+                            <div className="flex flex-col gap-y-2 w-full items-end px-1">
+                                <div className="relative z-10 text-label uppercase bg-primary text-secondary px-2 py-0 w-fit h-fit whitespace-nowrap">
+                                    Hover & Click to learn more!
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <ProjectNavigation projects={projects} />
+                    <ProjectNavigation projects={projects} />
+                </div>
             </div>
         </div>
     );

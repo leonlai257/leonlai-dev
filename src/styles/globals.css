@@ -48,6 +48,9 @@
   .as-shadow {
     @apply absolute left-[4px] top-[4px] z-[-1] text-secondary cursor-none whitespace-nowrap
   }
+  .as-fade-in-item {
+    @apply opacity-0 translate-y-[100px]
+  }
 }
 
 :root {
