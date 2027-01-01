@@ -22,6 +22,13 @@ function exportPages(root) {
 
 const manifest = { packageManager: 'yarn@1.22.22' };
 
+test('the default deployment build includes the static export', () => {
+    const { scripts } = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'));
+    assert.equal(scripts.build, scripts['build:static'], 'Cloudflare may use the default build; it must generate out/.');
+    assert.match(scripts.build, /next build\s*&&\s*next export/);
+    assert.equal(scripts['build:server'], 'next build');
+});
+
 test('CI accepts the exact repository Node and Yarn pins', () => {
     assert.doesNotThrow(() => assertToolchain(manifest, '22.23.5\n', '22.23.5', '1.22.22'));
 });

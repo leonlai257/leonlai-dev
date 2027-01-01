@@ -36,7 +36,7 @@ corepack yarn typecheck
 
 ```sh
 # Build the Next.js server output, not the static export.
-corepack yarn build
+corepack yarn build:server
 # Serve the existing production build locally.
 corepack yarn start
 ```
@@ -45,12 +45,14 @@ corepack yarn start
 
 ```sh
 # Build and export the static site to out/.
+corepack yarn build
+# Explicit static-build alias.
 corepack yarn build:static
 ```
 
 ```sh
 # Equivalent two-step static build.
-corepack yarn build
+corepack yarn build:server
 corepack yarn exec next export
 ```
 
@@ -93,6 +95,9 @@ corepack yarn deploy:dry-run
 ```
 
 ## Cloudflare build
+
+The default `build` command generates `out/` for Wrangler. Use `verify:ci`
+to additionally run the full verification suite before deployment.
 
 ```sh
 # Set this as the Cloudflare Workers Builds Build command.
