@@ -3,7 +3,7 @@
 // CV-aligned roles and sanitized contribution drafts live in experience.ts.
 export const portfolio = {
     site: {
-        title: 'Engineering portfolio',
+        title: 'Leon Lai',
         description: 'Senior software development, backend engineering, and production delivery.',
         skipLabel: 'Skip to content',
         introNavigationLabel: 'Explore the portfolio',

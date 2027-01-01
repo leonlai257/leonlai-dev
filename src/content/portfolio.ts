@@ -3,7 +3,7 @@
 // Only CV headers live in experience.ts; unapproved role drafts are archived in docs/drafts.
 export const portfolio = {
     site: {
-        title: 'Engineering portfolio',
+        title: 'Leon Lai',
         description: 'Senior software development, backend engineering, and production delivery.',
         skipLabel: 'Skip to content',
         introNavigationLabel: 'Explore the portfolio',
