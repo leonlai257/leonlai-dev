@@ -121,3 +121,14 @@ for (const scenario of [
         await server.stop(); // Cleanup is safe to repeat.
     });
 }
+
+for (const [signal, exitCode] of [['SIGINT', 130], ['SIGTERM', 143]]) {
+    test(`${signal} cleans the owned server before the owner exits nonzero`, { skip: process.platform === 'win32', timeout: 20000 }, async (t) => {
+        const { owner, state } = await fixture(t, { ignoreTerm: false, exitBeforeStop: false, signalOwner: true });
+        const exited = once(owner, 'exit');
+        owner.kill(signal);
+        await exited;
+        assert.equal(await listening(state.port), false, 'interrupted owner left its server listening');
+        assert.equal(owner.exitCode, exitCode, 'interruption must not report a successful exit');
+    });
+}

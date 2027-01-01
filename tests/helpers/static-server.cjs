@@ -27,9 +27,13 @@ async function startStaticServer(root) {
     server.stderr.on('data', (chunk) => { output = (output + chunk).slice(-20000); });
     server.on('error', (error) => { spawnError = error; });
 
+    const signalHandlers = new Map();
+    let interrupted = false;
     let stopping;
     function stop() {
-        return stopping ||= stopOwnedGroup();
+        return stopping ||= stopOwnedGroup().finally(() => {
+            for (const [signal, handler] of signalHandlers) process.removeListener(signal, handler);
+        });
     }
 
     async function stopOwnedGroup() {
@@ -78,6 +82,16 @@ async function startStaticServer(root) {
             await new Promise((resolve) => setTimeout(resolve, 50));
         }
         throw new Error(`Owned static server still listens after shutdown: ${url}`);
+    }
+
+    for (const [signal, exitCode] of [['SIGINT', 130], ['SIGTERM', 143]]) {
+        const handler = () => {
+            if (interrupted) return;
+            interrupted = true;
+            stop().catch((error) => console.error(error.message)).finally(() => process.exit(exitCode));
+        };
+        signalHandlers.set(signal, handler);
+        process.on(signal, handler);
     }
 
     try {
