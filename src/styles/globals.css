@@ -9,6 +9,8 @@ img { max-width: 100%; height: auto; }
 main, section, article, li { min-width: 0; }
 h1, h2, h3, p, a { overflow-wrap: anywhere; }
 :focus-visible { outline: 2px solid var(--p-accent); outline-offset: 5px; }
+/* Keep the skip-link destination focusable without outlining the entire page. */
+main[tabindex="-1"]:focus { outline: none; }
 ::selection { background: var(--p-accent); color: var(--p-background); }
 
 @media (prefers-reduced-motion: reduce) {

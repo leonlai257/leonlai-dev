@@ -34,14 +34,16 @@ export const portfolio = {
 
     about: {
         paragraphs: [
-            'Fun fact about me: I\'ve been gaming since I was 3 — 3D Pinball on Windows XP was awesome. Having grown up playing video games, I became curious about how they were made and wanted to one day build my own. I eventually did that in high school, earning a merit award in a local game development competition with a game I built in Unity.',
+            'Fun fact about me: I\'ve been gaming since I was 3 — 3D Pinball was awesome. Having grown up playing video games, I became curious about how they were made and wanted to one day build my own. I eventually did that in high school, earning a merit award in a local game development competition with a game I built in Unity.',
             'I studied Financial Technology at university and worked on mixed reality applications in Unity before gradually finding my way into full-stack development.',
             'Earlier in my career, I explored the visual side of web development, building interactive web experiences and experimenting with 3D graphics. My focus has since shifted towards backend systems, databases, and infrastructure. I enjoy taking end-to-end technical ownership of what I build, from early technical decisions through to delivery.',
             'What has stayed consistent is my curiosity about how things work. I enjoy taking things apart, understanding the decisions behind them, and seeing how individual pieces come together.',
-            'That curiosity extends beyond technology. Exploring storytelling and music production has given me a deeper appreciation for the craftsmanship behind my favourite books and music. Go listen to Moon Safari by Air.',
+            'That curiosity extends beyond technology. Exploring storytelling and music production has given me a deeper appreciation for the craftsmanship behind my favourite books and music.',
             'I\'ve come to enjoy understanding how things work just as much as creating them.',
         ],
         albumTitle: 'Moon Safari',
+        albumArtist: 'Air',
+        albumLabel: 'Fav album:',
     },
     contacts: [
         { label: 'Email', href: 'mailto:leonlai257@gmail.com' },

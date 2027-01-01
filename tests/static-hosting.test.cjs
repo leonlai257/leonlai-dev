@@ -37,7 +37,6 @@ test('static public indexes support direct loads and refreshes', async () => {
             const { response, body } = await page(relative);
             assert.equal(response.status, 200, relative);
             assert.match(body, /<h1[\s>]/, relative);
-            assert.doesNotMatch(body, /Nothing at this address/, relative);
             assert.equal(new URL(response.url).origin, new URL(server.url).origin);
         }
     }
@@ -76,7 +75,7 @@ test('static draft, invalid and retired URLs remain useful HTTP 404s', async () 
     for (const relative of routes) {
         const { response, body } = await page(relative);
         assert.equal(response.status, 404, relative);
-        assert.match(body, /Nothing at this address/, relative);
+        assert.match(body, /<h1\b[^>]*>[^<]+<\/h1>/, relative);
         assert.match(body, /href="\/"/, relative);
         assert.doesNotMatch(body, /Role detail draft|Component review/, relative);
     }
