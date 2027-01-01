@@ -13,6 +13,28 @@ export type ExperienceSummary = {
     period: string;
 };
 
+// Dates are month-granular in the CV. Merge intervals so concurrent roles
+// contribute calendar time only once, and gaps never count as experience.
+export function getExperienceYears(roles: Pick<ExperienceSummary, 'period'>[], now = new Date()): number {
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const timestamp = (value: string) => {
+        if (value === 'Present') return now.getTime();
+        const [month, year] = value.split(' ');
+        return Date.UTC(Number(year), months.indexOf(month), 1);
+    };
+    const intervals = roles.map(({ period }) => {
+        const [start, end] = period.split(' - ');
+        return [timestamp(start), Math.min(timestamp(end), now.getTime())];
+    }).filter(([start, end]) => end > start).sort((a, b) => a[0] - b[0]);
+    let total = 0;
+    let coveredUntil = 0;
+    for (const [start, end] of intervals) {
+        total += Math.max(0, end - Math.max(start, coveredUntil));
+        coveredUntil = Math.max(coveredUntil, end);
+    }
+    return total / (365.2425 * 24 * 60 * 60 * 1000);
+}
+
 // Reusable detail components accept caller-supplied content; no drafts live here.
 export type Experience = ExperienceSummary & {
     context: string;

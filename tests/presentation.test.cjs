@@ -32,6 +32,30 @@ function loadSource(filename, cache = new Map()) {
     return exports;
 }
 
+test('experience totals count overlapping roles once and advance with the current date', () => {
+    const { getExperienceYears, experience } = loadSource('src/content/experience.ts');
+    assert.equal(getExperienceYears(experience, new Date('2027-01-01T00:00:00Z')).toFixed(1), '7.3');
+    assert.equal(getExperienceYears(experience, new Date('2028-01-01T00:00:00Z')).toFixed(1), '8.3');
+    assert.equal(getExperienceYears([], new Date('2027-01-01T00:00:00Z')), 0);
+    const roles = [
+        { period: 'Jan 2020 - Jan 2021' },
+        { period: 'Jul 2020 - Jan 2021' },
+        { period: 'Jan 2022 - Present' },
+    ];
+    assert.equal(getExperienceYears(roles, new Date('2023-01-01T00:00:00Z')).toFixed(1), '2.0');
+    assert.equal(getExperienceYears(roles, new Date('2019-01-01T00:00:00Z')), 0);
+});
+
+test('Work reserves a right-aligned experience counter beside its heading', () => {
+    const { WorkList } = loadSource('src/components/portfolio/WorkList.tsx');
+    const html = renderToStaticMarkup(React.createElement(WorkList));
+    assert.match(html, /<h2 id="work-heading">Work<\/h2><span class="headingMeta"/);
+    assert.match(html, /aria-label="Total professional experience"/);
+    assert.match(html, /— years/);
+    const css = fs.readFileSync('src/components/portfolio/ui.module.css', 'utf8');
+    assert.match(css, /\.sectionHeadingWithMeta\s*\{[^}]*flex-direction:\s*row/);
+});
+
 test('native section navigation is smooth unless reduced motion is preferred', () => {
     const css = fs.readFileSync('src/styles/globals.css', 'utf8');
     assert.ok(/html\s*\{[^}]*scroll-behavior:\s*smooth/.test(css));

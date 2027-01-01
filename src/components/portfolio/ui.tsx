@@ -30,17 +30,20 @@ export function Section({
     id,
     title,
     description,
+    headingMeta,
     children,
 }: {
     id: string;
     title: string;
     description?: string;
+    headingMeta?: ReactNode;
     children: ReactNode;
 }) {
     return (
         <section id={id} aria-labelledby={`${id}-heading`} className={styles.section}>
-            <div className={styles.sectionHeading}>
+            <div className={`${styles.sectionHeading}${headingMeta ? ` ${styles.sectionHeadingWithMeta}` : ''}`}>
                 <h2 id={`${id}-heading`}>{title}</h2>
+                {headingMeta && <span className={styles.headingMeta}>{headingMeta}</span>}
                 {description && <p className={styles.description}>{description}</p>}
             </div>
             {children}

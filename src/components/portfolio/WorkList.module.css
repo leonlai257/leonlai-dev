@@ -1,4 +1,5 @@
 .list { border-top: 1px solid var(--p-border); }
+.experience { color: var(--p-muted); font-family: var(--p-mono); font-size: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .list > li { border-bottom: 1px solid var(--p-border); }
 .row {
     display: grid;
