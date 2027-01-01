@@ -1,20 +1,8 @@
-import { CoreConfig } from '@config/app';
-import { ContactLink } from '@src/components';
+import Head from 'next/head';
+import { Contact } from '@src/components/portfolio/Contact';
+import { portfolio } from '@src/content/portfolio';
+import styles from '@src/components/portfolio/sections.module.css';
 
-export interface ContactProps extends CoreConfig {}
-
-const Contact = (props: ContactProps) => {
-    const { contact } = props;
-
-    return (
-        <div className="w-full flex justify-center h-[90vh] items-center text-display">
-            <div className="flex gap-4 flex-col justify-center items-center px-4 py-1">
-                {contact.map((item, i) => {
-                    return <ContactLink key={i} item={item} />;
-                })}
-            </div>
-        </div>
-    );
-};
-
-export default Contact;
+export default function ContactPage() {
+    return <><Head><title>{`Contact — ${portfolio.site.title}`}</title></Head><div className={styles.pageIntro}><h1>{portfolio.sections.contact.title}</h1></div><Contact /></>;
+}

@@ -1,0 +1,25 @@
+import type { Contribution } from '@src/content/experience';
+import { portfolio } from '@src/content/portfolio';
+import styles from './ContributionPair.module.css';
+
+export function ContributionPair({ contribution, idPrefix }: { contribution: Contribution; idPrefix: string }) {
+    const headingId = `${idPrefix}-${contribution.id}-heading`;
+    return (
+        <article className={styles.pair} aria-labelledby={headingId}>
+            <div className={styles.topic}>
+                <h3 id={headingId}>{contribution.title}</h3>
+                {contribution.pending && <span>{portfolio.rolePage.pendingLabel}</span>}
+            </div>
+            <dl className={styles.columns}>
+                <div className={styles.work}>
+                    <dt>{portfolio.rolePage.workLabel}</dt>
+                    <dd>{contribution.work}<span className={styles.connector} aria-hidden="true">→</span></dd>
+                </div>
+                <div className={styles.impact}>
+                    <dt>{portfolio.rolePage.impactLabel}</dt>
+                    <dd>{contribution.impact}</dd>
+                </div>
+            </dl>
+        </article>
+    );
+}

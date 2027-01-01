@@ -1,0 +1,66 @@
+{
+  "roles": 5,
+  "contributions": 11,
+  "files": [
+    {
+      "source": "src/content/experience.ts",
+      "archive": "src/content/experience.ts.txt",
+      "sha256": "f04c9cf0094cd8c2a8a4365bc77ccaf34fc1f240ba4a23e694546c53be2f9991"
+    },
+    {
+      "source": "src/content/portfolio.ts",
+      "archive": "src/content/portfolio.ts.txt",
+      "sha256": "f4324d25ece1f55fb7d099f4814583d10f445371e57027d783291e91dd5c8e9a"
+    },
+    {
+      "source": "src/content/component-review.ts",
+      "archive": "src/content/component-review.ts.txt",
+      "sha256": "662f4b63771def04865155842e9ab7acf60df8b88740eb5391b03e37fcac3eb5"
+    },
+    {
+      "source": "src/pages/components.tsx",
+      "archive": "src/pages/components.tsx.txt",
+      "sha256": "34c64381c0091f9cba7b89310cd27287a7096a2c4781f9bb5a0df88301991f1a"
+    },
+    {
+      "source": "src/pages/work/[slug].tsx",
+      "archive": "src/pages/work/[slug].tsx.txt",
+      "sha256": "c18f1d54bd43d41eead635f3849c722ac2fb88122a72b4bd852c394c793c4f75"
+    },
+    {
+      "source": "src/components/portfolio/WorkList.tsx",
+      "archive": "src/components/portfolio/WorkList.tsx.txt",
+      "sha256": "81add5a14e7146c812ab72f75ebd2d9251470128ec8fbd212f62d301989b34d5"
+    },
+    {
+      "source": "src/components/portfolio/WorkList.module.css",
+      "archive": "src/components/portfolio/WorkList.module.css.txt",
+      "sha256": "77163c689d3a6de700701d599e00e089a100e30122ec1a342cdc2aa69d0a85de"
+    },
+    {
+      "source": "src/components/portfolio/WorkDetail.tsx",
+      "archive": "src/components/portfolio/WorkDetail.tsx.txt",
+      "sha256": "c05df924abe16c68d0f5c6d02024adaef40246790d5c9cc8f56927059c26a6af"
+    },
+    {
+      "source": "src/components/portfolio/WorkDetail.module.css",
+      "archive": "src/components/portfolio/WorkDetail.module.css.txt",
+      "sha256": "d0e2bea9efe70d8b14b0f67d439915ecc27cb7a8a52a70e85095b585b6bb0323"
+    },
+    {
+      "source": "src/components/portfolio/ContributionPair.tsx",
+      "archive": "src/components/portfolio/ContributionPair.tsx.txt",
+      "sha256": "82fc485a0942525713e10f5f986b7a13e5e5db03524bbf87abd531af1646ed7a"
+    },
+    {
+      "source": "src/components/portfolio/ContributionPair.module.css",
+      "archive": "src/components/portfolio/ContributionPair.module.css.txt",
+      "sha256": "bf62211cacd74f44bda5c3f45c6233d6b02cf203d50a44610a935f69f2c1701f"
+    },
+    {
+      "source": "src/components/portfolio/ComponentReview.module.css",
+      "archive": "src/components/portfolio/ComponentReview.module.css.txt",
+      "sha256": "668f23bb1739dad854aafb3eef765fe0282b07cc5680232ebc988c7d1a39b55e"
+    }
+  ]
+}
