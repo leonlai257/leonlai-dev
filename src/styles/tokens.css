@@ -1,0 +1,16 @@
+:root {
+    color-scheme: dark;
+    --p-background: #111218;
+    --p-surface: #181a24;
+    --p-text: #edeef5;
+    --p-muted: #a7aec4;
+    --p-accent: #a49bff;
+    --p-accent-hover: #c0baff;
+    --p-border: #303344;
+    --p-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --p-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --p-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --p-content-width: 960px;
+    --p-section-space: clamp(3.5rem, 7vw, 5.5rem);
+    --p-radius: 5px;
+}

@@ -1,0 +1,17 @@
+{
+    // Migration starter: Cloudflare Workers Static Assets, not a Next.js server adapter.
+    // Export the site to ./out before using Wrangler. A normal .next build is not enough.
+    // No account, routes, bindings, or deployment automation is configured here.
+    "name": "engineering-portfolio",
+    "compatibility_date": "2026-12-30",
+
+    // Keep generated public endpoints off until hosting and release are approved.
+    "workers_dev": false,
+    "preview_urls": false,
+
+    "assets": {
+        "directory": "./out",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page"
+    }
+}

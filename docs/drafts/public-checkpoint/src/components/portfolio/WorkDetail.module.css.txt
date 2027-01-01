@@ -1,0 +1,9 @@
+.intro { padding-block: 2rem 0; }
+.back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 2.5rem; color: var(--p-muted); font-family: var(--p-mono); font-size: 0.75rem; }
+.back:hover { color: var(--p-accent); }
+.intro h1 { max-width: 24ch; margin-block: 1rem; font-family: var(--p-display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; letter-spacing: -0.045em; line-height: 1.15; }
+.period { color: var(--p-muted); font-family: var(--p-mono); font-size: 0.75rem; }
+.context { max-width: 66ch; margin-top: 2rem; color: var(--p-text); font-size: 1rem; line-height: 1.9; }
+.technologies { display: flex; flex-wrap: wrap; column-gap: 1rem; row-gap: 0.25rem; margin-top: 1.25rem; }
+.draft { max-width: 76ch; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--p-border); color: var(--p-muted); font-size: 0.75rem; line-height: 1.8; }
+.draft span { display: block; margin-bottom: 0.25rem; color: var(--p-accent); font-family: var(--p-mono); font-size: 0.6875rem; }

@@ -1,0 +1,41 @@
+import type { ReactNode } from 'react';
+import Head from 'next/head';
+import { componentReview } from '@src/content/component-review';
+import { portfolio } from '@src/content/portfolio';
+import { experience } from '@src/content/experience';
+import { Intro } from '@src/components/portfolio/Intro';
+import { WorkList } from '@src/components/portfolio/WorkList';
+import { About } from '@src/components/portfolio/About';
+import { Contact } from '@src/components/portfolio/Contact';
+import { ContributionPair } from '@src/components/portfolio/ContributionPair';
+import { ActionLink, Eyebrow, Tag } from '@src/components/portfolio/ui';
+import styles from '@src/components/portfolio/ComponentReview.module.css';
+
+export default function Components() {
+    const samples: Record<string, ReactNode> = {
+        tokens: <ul className={styles.swatches}>{componentReview.swatches.map((swatch) => <li key={swatch.token}><span aria-hidden="true" className={styles.swatch} style={{ background: `var(${swatch.token})` }} /><span>{swatch.label}</span><code>{swatch.token}</code></li>)}</ul>,
+        typography: <div className={styles.type}><Eyebrow>{portfolio.role}</Eyebrow><h3>{componentReview.typography.heading}</h3><p>{componentReview.typography.body}</p><code>{componentReview.typography.metadata}</code></div>,
+        actions: <div className={styles.actions}><ActionLink href="/#work">{portfolio.actions.work}</ActionLink><ActionLink href="/#contact" secondary>{portfolio.actions.contact}</ActionLink><Tag>PostgreSQL</Tag><Tag>TypeScript</Tag></div>,
+        intro: <Intro headingLevel="h2" />,
+        work: <WorkList />,
+        'role-detail': <>
+            <ContributionPair contribution={experience[0].contributions[0]} idPrefix="review-role" />
+            <ActionLink href={`/work/${experience[0].slug}`} secondary>{componentReview.roleDetailLink}</ActionLink>
+        </>,
+        about: <About />,
+        contact: <Contact />,
+    };
+    return (
+        <>
+            <Head><title>{`${componentReview.title} — ${portfolio.site.title}`}</title></Head>
+            <div className={styles.intro}><Eyebrow>{componentReview.eyebrow}</Eyebrow><h1>{componentReview.title}</h1><p>{componentReview.description}</p></div>
+            <nav aria-label={componentReview.navigationLabel} className={styles.navigation}>{componentReview.items.map((item) => <a key={item.id} href={`#review-${item.id}`}>{item.id}</a>)}</nav>
+            {componentReview.items.map((item) => (
+                <section key={item.id} id={`review-${item.id}`} aria-labelledby={`label-${item.id}`} className={styles.sample}>
+                    <header><h2 id={`label-${item.id}`}>{item.title}</h2><p>{item.note}</p></header>
+                    <div className={styles.sampleBody}>{samples[item.id]}</div>
+                </section>
+            ))}
+        </>
+    );
+}

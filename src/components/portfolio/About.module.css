@@ -1,0 +1,5 @@
+.body { max-width: 64ch; }
+.paragraph { margin-top: 1.5rem; font-size: 1.0625rem; line-height: 1.9; }
+.opening { margin-top: 0; font-size: clamp(1.125rem, 1.6vw, 1.25rem); line-height: 1.75; }
+.funFact { display: block; margin-bottom: 0.75rem; color: var(--p-accent); font-family: var(--p-mono); font-size: 0.6875rem; font-weight: 400; letter-spacing: 0.04em; }
+.highlight { color: var(--p-accent); font-weight: 500; }

@@ -1,0 +1,26 @@
+export const componentReview = {
+    title: 'Component review',
+    description: 'A working inventory of the new site. Review one piece at a time; these are the same components used on the homepage, not separate mockups.',
+    eyebrow: 'Design workspace / v0.3',
+    navigationLabel: 'Review sections',
+    roleDetailLink: 'Open the complete role page',
+    items: [
+        { id: 'tokens', title: '01 / Color & surface', note: 'Start with background, contrast, and the balance of blue-violet accents.' },
+        { id: 'typography', title: '02 / Typography', note: 'Review the editorial serif titles against the unchanged body type and monospace details.' },
+        { id: 'actions', title: '03 / Links & labels', note: 'Review primary and secondary links, tag density, and keyboard focus.' },
+        { id: 'intro', title: '04 / Introduction', note: 'Review the centered personal opening and text tabs. The display name is a neutral placeholder. Test the scroll rail on the homepage.' },
+        { id: 'work', title: '05 / Work', note: 'CV-aligned employer, role, and dates. The entire row links to a role detail page; no job descriptions appear here.' },
+        { id: 'role-detail', title: '06 / Contribution & impact', note: 'A live contribution/impact pair from the role template. On mobile the contribution precedes its impact. The narrative is draft copy.' },
+        { id: 'about', title: '07 / About', note: 'A dedicated bio section with simplified interests. The personal story is an explicit draft, not invented biography.' },
+        { id: 'contact', title: '08 / Contact', note: 'Review the closing section and real, keyboard-accessible contact links. There is no footer.' },
+    ],
+    swatches: [
+        { token: '--p-background', label: 'Background' },
+        { token: '--p-surface', label: 'Surface' },
+        { token: '--p-text', label: 'Text' },
+        { token: '--p-muted', label: 'Secondary text' },
+        { token: '--p-accent', label: 'Blue-violet' },
+        { token: '--p-border', label: 'Border' },
+    ],
+    typography: { heading: 'Clear thinking. Readable software.', body: 'The interface should make room for the engineering story, with comfortable reading widths and a clear hierarchy.', metadata: 'Python / PostgreSQL / production delivery' },
+};

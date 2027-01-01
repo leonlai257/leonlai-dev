@@ -1,0 +1,46 @@
+.rail {
+    position: fixed;
+    inset-inline-start: clamp(1rem, calc((100vw - 1280px) / 2), 8rem);
+    top: 50%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    width: 128px;
+    transform: translateY(-50%);
+}
+
+.rail[hidden] { display: none; }
+
+.rail a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 44px;
+    color: var(--p-muted);
+    font-family: var(--p-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+}
+
+.marker {
+    width: 12px;
+    height: 1px;
+    flex-shrink: 0;
+    background: var(--p-muted);
+    opacity: 0.45;
+    transition: width 140ms ease;
+}
+
+.label { opacity: 0; }
+.rail a[aria-current] { color: var(--p-accent); }
+.rail a[aria-current] .marker { width: 24px; background: var(--p-accent); opacity: 1; }
+.rail a[aria-current] .label, .rail:hover .label, .rail:focus-within .label { opacity: 1; }
+.rail a:hover { color: var(--p-accent); }
+
+@media (max-width: 1279px) {
+    .rail { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marker { transition: none; }
+}
