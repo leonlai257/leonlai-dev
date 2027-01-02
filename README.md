@@ -68,6 +68,12 @@ corepack yarn test
 DRAFT_ARTIFACT_ROOTS=.next/static,out corepack yarn test
 ```
 
+`docs/` contains optional local working notes and drafts and is ignored by Git.
+Fresh checkouts do not need it. Public-field, route, import-boundary, and artifact
+checks run without it; narrative-phrase checks additionally use the archive when
+present. Archive checksum validation is opt-in with
+`VERIFY_LOCAL_DRAFT_ARCHIVE=1 corepack yarn test` and requires the local archive.
+
 ```sh
 # Reuse an existing Next production server for HTTP tests.
 # Static tests still start local Wrangler; build:static is required.

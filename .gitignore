@@ -38,3 +38,6 @@ next-env.d.ts
 /.wrangler/
 .dev.vars
 .dev.vars.*
+
+# Local planning, handoffs, and draft archives (not required by CI)
+/docs/

@@ -7,6 +7,38 @@
 .prose { max-width: 60ch; min-width: 0; }
 .pinball { width: 7rem; margin-top: 1.5rem; color: var(--p-accent); transform: rotate(-5deg); }
 .pinball svg, .albumArt svg { display: block; width: 100%; height: auto; }
+.flipperLeft { transform-origin: 46px 135px; }
+.flipperRight { transform-origin: 87px 135px; }
+
+.pinballBall { animation: pinballBounce 1s linear both paused; }
+.flipperLeft { animation: flipperLeftFlick 1s ease-out both paused; }
+.flipperRight { animation: flipperRightFlick 1s ease-out both paused; }
+.pinballBall, .flipperLeft, .flipperRight {
+    animation-delay: calc(var(--pinball-progress, 0) * -1s);
+}
+
+@keyframes pinballBounce {
+    0%, 100% { transform: translate(0, 0); }
+    18% { transform: translate(-11px, 33px); }
+    42% { transform: translate(18px, -58px); }
+    63% { transform: translate(-12px, -32px); }
+    82% { transform: translate(3px, 30px); }
+}
+@keyframes flipperLeftFlick {
+    0%, 14%, 35%, 100% { transform: rotate(0deg); }
+    20%, 26% { transform: rotate(-24deg); }
+}
+@keyframes flipperRightFlick {
+    0%, 76%, 100% { transform: rotate(0deg); }
+    83%, 89% { transform: rotate(24deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pinball .pinballBall,
+    .pinball .flipperLeft,
+    .pinball .flipperRight { animation: none; }
+}
+
 .albumArt { width: 8.5rem; margin: 1.5rem 0 0; color: var(--p-accent); }
 .albumArt figcaption { margin-top: 0.75rem; color: var(--p-text); font-size: 0.75rem; line-height: 1.6; }
 .albumHighlight { color: var(--p-accent); }

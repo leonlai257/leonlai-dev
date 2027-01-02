@@ -20,8 +20,8 @@ export function ActionLink({
     secondary?: boolean;
 }) {
     return (
-        <Link href={href} className={`${styles.action} ${secondary ? styles.secondary : ''}`}>
-            {children}<span aria-hidden="true">↗</span>
+        <Link href={href} className={`${styles.action} ${secondary ? styles.secondary : ''} underlineLink`}>
+            <span className="linkUnderline">{children}</span><span aria-hidden="true">↗</span>
         </Link>
     );
 }

@@ -19,6 +19,7 @@
 }
 
 .action {
+    --link-underline-color: var(--p-background);
     display: inline-flex;
     min-height: 44px;
     align-items: center;
@@ -41,6 +42,7 @@
 }
 
 .secondary {
+    --link-underline-color: var(--p-accent);
     background: transparent;
     border-color: var(--p-border);
     color: var(--p-text);

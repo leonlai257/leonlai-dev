@@ -13,6 +13,25 @@ h1, h2, h3, p, a { overflow-wrap: anywhere; }
 main[tabindex="-1"]:focus { outline: none; }
 ::selection { background: var(--p-accent); color: var(--p-background); }
 
+.linkUnderline { position: relative; }
+.linkUnderline::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -0.35em;
+    height: 1px;
+    background: var(--link-underline-color, var(--p-accent));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 220ms ease;
+}
+.underlineLink:hover .linkUnderline::after,
+.underlineLink:focus-visible .linkUnderline::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+    .linkUnderline::after { transition: none; }
 }

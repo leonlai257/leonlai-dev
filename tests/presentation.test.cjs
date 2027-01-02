@@ -107,6 +107,34 @@ test('skip-link destination has no page-sized outline while controls keep visibl
     assert.match(css, /main\[tabindex="-1"\]:focus\s*\{[^}]*outline:\s*none/);
 });
 
+test('pinball uses paused, scroll-scrubbed keyframes rather than a hover trigger', () => {
+    const { PinballIllustration } = loadSource('src/components/portfolio/AboutIllustrations.tsx');
+    const html = renderToStaticMarkup(React.createElement(PinballIllustration));
+    for (const part of ['pinballBall', 'flipperLeft', 'flipperRight']) assert.ok(html.includes(`class="${part}"`));
+    const css = fs.readFileSync('src/components/portfolio/About.module.css', 'utf8');
+    for (const part of ['pinballBall', 'flipperLeft', 'flipperRight']) {
+        assert.match(css, new RegExp(`\\.${part}\\s*\\{[^}]*animation:[^;]*both paused`));
+    }
+    assert.match(css, /animation-delay:\s*calc\(var\(--pinball-progress,\s*0\)\s*\*\s*-1s\)/);
+    assert.doesNotMatch(css, /\.pinball:hover/);
+    assert.match(css, /@keyframes pinballBounce/);
+    assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.pinball \.pinballBall,[\s\S]*?animation:\s*none/);
+});
+
+test('navigation and contact labels share directional underlines for hover and keyboard focus', () => {
+    const { SectionTabs } = loadSource('src/components/portfolio/SectionTabs.tsx');
+    const { Contact } = loadSource('src/components/portfolio/Contact.tsx');
+    for (const component of [SectionTabs, Contact]) {
+        const html = renderToStaticMarkup(React.createElement(component));
+        assert.match(html, /class="[^"]*underlineLink[^"]*"/);
+        assert.match(html, /<span class="linkUnderline">[^<]+<\/span>/);
+    }
+    const css = fs.readFileSync('src/styles/globals.css', 'utf8');
+    assert.match(css, /\.linkUnderline::after\s*\{[^}]*transform:\s*scaleX\(0\);[^}]*transform-origin:\s*right/);
+    assert.match(css, /\.underlineLink:hover \.linkUnderline::after,[\s\S]*?\.underlineLink:focus-visible \.linkUnderline::after\s*\{[^}]*transform:\s*scaleX\(1\);[^}]*transform-origin:\s*left/);
+    assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.linkUnderline::after\s*\{[^}]*transition:\s*none/);
+});
+
 test('the record spins continuously around its centre unless reduced motion is preferred', () => {
     const { RecordIllustration } = loadSource('src/components/portfolio/AboutIllustrations.tsx');
     const html = renderToStaticMarkup(React.createElement(RecordIllustration));

@@ -1,9 +1,40 @@
+import { useEffect, useRef } from 'react';
 import styles from './About.module.css';
 
 // Original margin illustrations; no external artwork or audio.
 export function PinballIllustration() {
+    const illustration = useRef<SVGSVGElement>(null);
+
+    useEffect(() => {
+        const svg = illustration.current;
+        if (!svg) return;
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let frame: number | null = null;
+        const update = () => {
+            frame = null;
+            // Scrub one sequence as the machine moves from 85% to 20% down the viewport.
+            const progress = motion.matches ? 0 : Math.max(0, Math.min(1,
+                (window.innerHeight * 0.85 - svg.getBoundingClientRect().top) / (window.innerHeight * 0.65),
+            ));
+            svg.style.setProperty('--pinball-progress', String(progress));
+        };
+        const schedule = () => {
+            if (frame === null) frame = window.requestAnimationFrame(update);
+        };
+        window.addEventListener('scroll', schedule, { passive: true });
+        window.addEventListener('resize', schedule);
+        motion.addEventListener('change', schedule);
+        schedule();
+        return () => {
+            window.removeEventListener('scroll', schedule);
+            window.removeEventListener('resize', schedule);
+            motion.removeEventListener('change', schedule);
+            if (frame !== null) window.cancelAnimationFrame(frame);
+        };
+    }, []);
+
     return (
-        <svg viewBox="0 0 140 180" fill="none" aria-hidden="true" focusable="false">
+        <svg ref={illustration} viewBox="0 0 140 180" fill="none" aria-hidden="true" focusable="false">
             <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M28 10h84l12 148H16L28 10Z" opacity="0.55" />
                 <path d="M36 19h68l9 128H25L36 19Z" opacity="0.3" />
@@ -15,11 +46,12 @@ export function PinballIllustration() {
                 <circle cx="55" cy="49" r="4" opacity="0.4" />
                 <circle cx="84" cy="70" r="4" opacity="0.4" />
                 <path d="m33 107 12 9-4 12m57-21-12 9 4 12" opacity="0.6" />
-                <path d="m47 131 15 6c4 2 2 7-2 6l-16-5c-5-2-2-9 3-7Zm39 0-15 6c-4 2-2 7 2 6l16-5c5-2 2-9-3-7Z" />
+                <path className={styles.flipperLeft} d="m47 131 15 6c4 2 2 7-2 6l-16-5c-5-2-2-9 3-7Z" />
+                <path className={styles.flipperRight} d="m86 131-15 6c-4 2-2 7 2 6l16-5c5-2 2-9-3-7Z" />
                 <path d="m71 24 3 5-3 5-3-5 3-5Z" opacity="0.5" />
                 <path d="m63 102 7-5 5 3" strokeDasharray="2 5" opacity="0.4" />
             </g>
-            <circle cx="79" cy="98" r="3.5" fill="var(--p-text)" />
+            <circle className={styles.pinballBall} cx="79" cy="98" r="3.5" fill="var(--p-text)" />
         </svg>
     );
 }
